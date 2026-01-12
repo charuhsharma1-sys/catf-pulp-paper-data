@@ -282,3 +282,17 @@ source .venv/bin/activate   # (Windows: .venv\Scripts\activate)
 pip install -r requirements.txt
 python -m playwright install chromium
 python scrape_catf_pulp_paper.py
+
+---
+
+## Notes (important)
+- The script **does not hardcode** a CATF data URL. It **listens to network responses** and automatically selects the response that looks like the facility dataset.
+- If CATF changes the map implementation, you may need to:
+  - Increase wait time (`wait_for_timeout`)
+  - Run with `headless=False` for debugging
+  - Or adjust keyword/field detection patterns
+
+---
+
+If you want, paste one row of your downloaded CSV (or just the column headers) and I can adjust the script so it **specifically outputs exactly**: `Company, Plant, State, Lat, Lon, Biogenic_CO2, Capturable_CO2` (and compute “capturable” if CATF only supplies totals + shares).
+::contentReference[oaicite:0]{index=0}
